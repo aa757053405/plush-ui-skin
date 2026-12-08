@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>毛绒质感组件样张</title>
+<link rel="stylesheet" href="plush-theme.css">
+</head>
+<body class="p-body">
+<div class="p-shell">
+
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px;margin-bottom:14px">
+    <div style="min-width:0;padding-left:2px">
+      <div class="p-tag"><h1>暗号速查</h1></div>
+      <p style="margin:9px 0 0 26px;font-size:11.5px;color:#a88176">更新于 12-08 18:20</p>
+    </div>
+    <button class="p-icon-btn" aria-label="刷新">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.55-6.05"/><path d="M20.5 4.4v5.2h-5.2"/></svg>
+    </button>
+  </div>
+
+  <div class="p-card p-card--accent">
+    <div class="p-row" style="justify-content:space-between">
+      <span class="p-chip">每日暗号</span>
+      <span class="p-chip" style="background:linear-gradient(180deg,#f8efe9,#e9d9d0);color:#7d6158">今日 12-08</span>
+    </div>
+    <p style="margin:11px 0 0;color:#6b4038;font-size:15px;line-height:1.7">小笼包位于苗疆哪个地图</p>
+    <div class="p-row" style="margin-top:12px">
+      <div class="p-pocket">天蝎殿</div>
+      <button class="p-btn" id="copy">复制</button>
+    </div>
+  </div>
+
+  <div class="p-sec">🍃 周暗</div>
+  <div class="p-empty"><span style="font-size:22px;display:block;margin-bottom:5px;opacity:.85">🍃</span>本周周暗还没收录</div>
+
+  <div class="p-sec">⚡ 特暗</div>
+  <div class="p-card">
+    <div class="p-row" style="justify-content:space-between">
+      <div style="font-size:14px;font-weight:700;color:#6b4038;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">特暗 · 试炼场三层</div>
+      <span class="p-chip" style="background:linear-gradient(180deg,#ffdcdc,#f9b4b4);color:#8f2323">还剩 2 天</span>
+    </div>
+    <div class="p-row" style="margin-top:10px">
+      <div class="p-pocket" style="font-size:19px;letter-spacing:3px">赤阳珠</div>
+      <button class="p-btn">复制</button>
+    </div>
+  </div>
+
+  <div class="p-row" style="gap:9px;margin:12px 0">
+    <input class="p-input" placeholder="粘贴题目，自动匹配答案">
+    <button class="p-btn" style="width:106px">匹配</button>
+  </div>
+
+  <button class="p-btn-wide" id="all">📋 一键复制全部暗号</button>
+
+  <div class="p-toast" id="toast">已复制：天蝎殿</div>
+</div>
+<script>
+  document.getElementById('copy').addEventListener('click', function () {
+    this.textContent = '✓ 已复制';
+    showToast('已复制：天蝎殿');
+  });
+  document.getElementById('all').addEventListener('click', function () { showToast('已复制 3 条'); });
+  var timer;
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('is-on');
+    clearTimeout(timer); timer = setTimeout(function () { t.classList.remove('is-on'); }, 1600);
+  }
+</script>
+</body>
+</html>

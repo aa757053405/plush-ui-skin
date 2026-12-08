@@ -1,0 +1,7 @@
+interface:
+  display_name: "毛绒质感换肤"
+  short_description: "把任意网页/界面换成真实毛绒绒的立体质感"
+  default_prompt: "使用 $plush-ui-skin 把这个页面换成毛绒质感"
+
+policy:
+  allow_implicit_invocation: true

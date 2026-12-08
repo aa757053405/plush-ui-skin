@@ -1,0 +1,217 @@
+/* ============================================================
+   毛绒质感 UI 主题（plush-ui-skin 起手模板）
+   素材约定：本文件与 img/ 目录同级，img/ 里放着毛绒体块的 webp。
+   把整个 assets/ 目录拷进项目即可直接生效；换配色时重新生成素材，
+   不要用 filter/hue-rotate 给毛绒染色——会让绒毛变成塑料。
+   ============================================================ */
+
+:root{
+  /* 底色与文字：毛绒件是暖调，文字用同色系深色最协调 */
+  --p-bg:#f8ded6;
+  --p-ink:#5b2f27;
+  --p-ink2:#8a5f55;
+  --p-dim:#ad8a80;
+  --p-radius:16px;
+
+  /* 装饰字体。按页面用字裁好 woff2 后填入，动态文本不要用它 */
+  --p-font-display:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  --p-font-body:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+}
+
+/* 字体（按项目实际情况取消注释）
+@font-face{
+  font-family:"PlushDisplay";
+  src:url("font/plush-subset.woff2") format("woff2");
+  font-weight:400;font-display:swap;
+}
+*/
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.p-body{
+  margin:0;
+  color:var(--p-ink);
+  font:15px/1.6 var(--p-font-body);
+  background:
+    radial-gradient(900px 620px at 50% -6%, rgba(255,255,255,.55), rgba(255,255,255,0) 68%),
+    url("img/bg_pink.webp") center/cover no-repeat fixed,
+    var(--p-bg);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── 外层大框：整块毛绒面，中间是奶油内芯 ───────────────────
+   border-image 九宫格：7% 切开，四角永远是原始绒毛，
+   只有中间被拉伸。这是大尺寸毛绒件不变形的关键。 */
+.p-shell{
+  max-width:470px;margin:0 auto;position:relative;
+  border:17px solid transparent;
+  border-image:url("img/frame_blue.webp") 7% fill / 17px stretch;
+  padding:16px 12px 14px;
+}
+
+/* ── 卡片 ─────────────────────────────────────────────── */
+.p-card{
+  position:relative;
+  border:13px solid transparent;
+  border-image:url("img/panel_cream.webp") 8% fill / 13px stretch;
+  padding:6px 5px 8px 8px;
+  margin-bottom:15px;
+  filter:drop-shadow(0 7px 9px rgba(158,88,74,.20)); /* 贴合毛边的阴影，别用 box-shadow */
+}
+
+/* 卡片左侧色条：两端淡出，否则像贴了张色纸 */
+.p-card--accent::before{
+  content:"";position:absolute;left:-1px;top:15px;bottom:15px;width:6px;border-radius:8px;
+  background:linear-gradient(180deg,#ffe6b0,#efb44b 55%,#d99a2f);
+  box-shadow:inset 1px 0 0 rgba(255,255,255,.7),0 1px 3px rgba(180,120,50,.3);
+  filter:blur(.7px);
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent);
+          mask-image:linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent);
+}
+
+/* ── 小标签 ───────────────────────────────────────────── */
+.p-chip{
+  display:inline-flex;align-items:center;gap:4px;
+  font-family:var(--p-font-display);font-size:12.5px;letter-spacing:.8px;
+  padding:4px 11px 3px;border-radius:999px;white-space:nowrap;
+  color:#8a5a12;background:linear-gradient(180deg,#ffeab4,#f7cd6c);
+  border:1px solid rgba(255,255,255,.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -2px 3px rgba(120,70,50,.14),
+    0 2px 4px rgba(160,90,80,.14);
+}
+
+/* ── 深色绒凹槽：用来装"答案"这类主角文字 ───────────────── */
+.p-row{display:flex;align-items:center;gap:10px}
+.p-pocket{
+  flex:1 1 auto;min-width:0;
+  border:15px solid transparent;
+  border-image:url("img/pocket_dark.webp") 14% fill / 15px stretch;
+  padding:5px 8px;min-height:50px;
+  display:flex;align-items:center;
+  font-size:22px;font-weight:900;letter-spacing:4px;color:#fff3d9;
+  text-shadow:0 2px 3px rgba(45,0,12,.5);
+  filter:drop-shadow(0 4px 6px rgba(110,40,50,.26));
+  word-break:break-all;
+}
+
+/* ── 按钮 ─────────────────────────────────────────────── */
+/* 小按钮素材原始比例 3.37:1，显示宽高必须接近这个比例，否则金边会被压扁 */
+.p-btn{
+  flex:0 0 auto;width:118px;height:36px;
+  background:url("img/btn_sm.webp") center/100% 100% no-repeat;
+  color:#fff8ec;border:0;cursor:pointer;
+  font-family:var(--p-font-display);font-size:15px;letter-spacing:2.5px;line-height:1;
+  text-indent:2.5px;                    /* 抵消字间距造成的右侧留白 */
+  text-shadow:0 1px 2px rgba(100,15,15,.55);
+  filter:drop-shadow(0 5px 7px rgba(150,70,40,.32));
+  display:flex;align-items:center;justify-content:center;
+  padding-bottom:3px;                   /* 由 fur_asset.py 的质心偏移决定上下补偿 */
+  transition:transform .14s;
+}
+.p-btn:active{transform:translateY(1px) scale(.96)}
+
+/* 宽按钮：用 aspect-ratio 锁死素材比例，任何屏宽都不变形 */
+.p-btn-wide{
+  width:100%;aspect-ratio:1620/288;height:auto;
+  background:url("img/btn_wide.webp") center/100% 100% no-repeat;
+  border:0;cursor:pointer;color:#fff6e6;
+  font-family:var(--p-font-display);font-size:19px;letter-spacing:2.5px;line-height:1;
+  text-indent:2.5px;text-shadow:0 2px 3px rgba(100,15,15,.5);
+  filter:drop-shadow(0 9px 12px rgba(150,70,40,.3));
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .14s;
+}
+.p-btn-wide:active{transform:translateY(2px) scale(.99)}
+
+/* 圆形绒垫按钮 */
+.p-icon-btn{
+  width:47px;height:47px;flex:0 0 47px;border:0;cursor:pointer;
+  border-radius:50%;
+  background:url("img/btn_circle.webp") center/100% 100% no-repeat;
+  color:#a97b70;
+  display:flex;align-items:center;justify-content:center;
+  filter:drop-shadow(0 4px 6px rgba(170,110,95,.3));
+  transition:transform .16s;
+}
+.p-icon-btn:active{transform:scale(.93)}
+.p-icon-btn svg{width:19px;height:19px;display:block}
+
+/* ── 雪顶毛绒吊牌（主标题位）──────────────────────────── */
+/* 素材 2.68:1，含左侧气眼与棉绳，所以左侧 padding 要更大 */
+.p-tag{
+  width:220px;max-width:100%;height:81px;
+  background:url("img/tag_snow.webp") center/100% 100% no-repeat;
+  filter:drop-shadow(0 7px 9px rgba(150,60,50,.26));
+  display:flex;align-items:center;justify-content:center;
+  padding:16px 10px 0 22px;             /* 顶部让出积雪，左侧让出绳孔 */
+}
+.p-tag h1{
+  margin:0;font-family:var(--p-font-display);font-weight:400;
+  font-size:25px;line-height:1;letter-spacing:5px;color:#fff4e2;white-space:nowrap;
+  text-shadow:0 2px 0 rgba(104,24,17,.5),0 5px 10px rgba(80,15,10,.32);
+}
+
+/* ── 区块标题 ─────────────────────────────────────────── */
+.p-sec{
+  display:flex;align-items:center;gap:8px;
+  margin:20px 3px 11px;font-family:var(--p-font-display);font-size:14.5px;
+  color:var(--p-ink2);letter-spacing:1.2px;
+}
+.p-sec::after{
+  content:"";flex:1 1 auto;height:0;
+  border-top:1.5px dashed rgba(203,157,136,.55);
+}
+
+/* ── 空态 / 提示条 ───────────────────────────────────── */
+.p-empty{
+  text-align:center;color:#a17c71;font-family:var(--p-font-display);
+  font-size:15px;letter-spacing:.6px;
+  border:1.5px dashed rgba(210,166,146,.62);border-radius:18px;
+  background:linear-gradient(180deg,rgba(255,251,246,.7),rgba(255,244,236,.45));
+  padding:18px 12px;margin-bottom:12px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65);
+}
+
+.p-toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,16px);
+  border:15px solid transparent;
+  border-image:url("img/toast_pill.webp") 20% fill / 15px stretch;
+  padding:1px 8px;color:#6b3a31;
+  font-family:var(--p-font-display);font-size:14px;letter-spacing:.6px;
+  filter:drop-shadow(0 8px 12px rgba(120,60,50,.3));
+  opacity:0;pointer-events:none;transition:.22s;z-index:99;max-width:86vw;text-align:center;
+}
+.p-toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* 输入框：同样用九宫格毛绒垫，focus 靠投影而不是 outline */
+.p-input{
+  flex:1 1 auto;min-width:0;
+  border:10px solid transparent;
+  border-image:url("img/panel_cream.webp") 8% fill / 10px stretch;
+  background:none;color:var(--p-ink);
+  font-size:15px;padding:2px 4px;font-family:inherit;
+}
+.p-input:focus{outline:none;filter:drop-shadow(0 2px 6px rgba(120,70,60,.25))}
+
+/* ── 窄屏：所有毛绒件等比缩小，别只改字号 ─────────────── */
+@media (max-width:400px){
+  .p-shell{border-width:14px;border-image-width:14px;padding:13px 9px 12px}
+  .p-tag{width:194px;height:72px;padding:14px 8px 0 20px}
+  .p-tag h1{font-size:21px;letter-spacing:3px}
+  .p-icon-btn{width:42px;height:42px;flex:0 0 42px}
+  .p-btn{width:108px;height:33px;font-size:14px;letter-spacing:2px}
+  .p-pocket{font-size:19px;letter-spacing:3px;min-height:52px}
+  .p-btn-wide{font-size:17px;letter-spacing:2px}
+  .p-chip{font-size:11.5px;padding:3px 9px 2px}
+}
+@media (max-width:340px){
+  /* 窄屏最容易翻车：答案凹槽与按钮都缩，否则长答案会被挤成竖排 */
+  .p-tag{width:158px;height:59px;padding:12px 6px 0 16px}
+  .p-tag h1{font-size:18px;letter-spacing:2px}
+  .p-card{border-width:12px;border-image-width:12px;padding:5px 4px 6px 7px}
+  .p-pocket{font-size:16px;letter-spacing:1px;min-height:46px;
+    border-width:12px;border-image-width:12px;padding:4px 6px}
+  .p-btn{width:94px;height:29px;font-size:12.5px;letter-spacing:1px;padding-bottom:2px}
+  .p-row{gap:8px}
+}
